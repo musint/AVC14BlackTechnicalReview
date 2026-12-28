@@ -80,6 +80,8 @@
     knee: (P, u) => ['L', 'R'].map((s) => { const h = P[s + 'H'] || hips(P), k = P[s + 'K'], a = P[s + 'A']; return h && k && a ? arc(k, h, a, 16 * u, u, Math.round(corner(h, k, a)) + '°') : ''; }).join(''),
     elbow: (P, u) => P.RS && P.RE && P.RW ? arc(P.RE, P.RS, P.RW, 17 * u, u, (P.elbow || Math.round(corner(P.RS, P.RE, P.RW))) + '°') : '',
     side: (P, u) => P.RS && P.RM && hips(P) ? seg(P.RM, P.RS, u, GOLD, 2) + seg(P.RS, P.RH || hips(P), u, GOLD, 2) : '',
+    // Shoulders in blue, hips in gold: do they turn, or do both still face the net?
+    turn: (P, u) => [['LS', 'RS', LEFT, 'Shoulders'], ['LH', 'RH', GOLD, 'Hips']].map(([a, b, col, t]) => P[a] && P[b] ? seg(P[a], P[b], u, col, 4) + dot(P[a], u, col, 4) + dot(P[b], u, col, 4) + label(Math.max(P[a][0], P[b][0]) + 12 * u, P[b][1] + 5 * u, t, u, 'start', col) : '').join(''),
   };
   const steps = (tr, T, u, all) => (tr.steps || []).filter((s) => T >= s[0] - 0.01 && (all || T < s[0] + 1.1)).map((s) => ringed([s[2], s[3]], u, s[1] === 'L' ? LEFT : RIGHT) + label(s[2] + 10 * u, s[3] + 5 * u, s[1] + s[4], u)).join('');
   const line = (list, T, u, col, dash) => { let d = '', last = null; list.forEach((b) => { if (b[0] > T + 0.01) return; d += `${last !== null && b[0] - last < 0.3 ? 'L' : 'M'}${b[1]} ${b[2]}`; last = b[0]; }); return d ? `<path d="${d}" fill="none" stroke="#000" stroke-width="${4 * u}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${2 * u}" ${dash ? `stroke-dasharray="${3 * u} ${4 * u}"` : ''}/>` : ''; };
@@ -122,9 +124,9 @@
     const id = fig.dataset.clip, c = CLIPS[id], tr = TRACKS[id], v = fig.querySelector('video'), screen = fig.querySelector('.screen');
     if (!c || !v) return;
     let stop = fig.dataset.stop, at = fig.dataset.at ? +fig.dataset.at : c.t[stop], extra = (fig.dataset.marks || '').split(' '), first = true, slow = true, last = 0; const holds = !!fig.closest('#swings'); // her own swings stop at the hit each time they play
-    const on = { wire: true, steps: true, ball: !!fig.dataset.lead };
+    const on = { wire: !extra.includes('nowire'), steps: true, ball: !!fig.dataset.lead };
     const cue = () => c.cues && c.cues[stop], time = () => (cue() || { t: at }).t;
-    const spot = () => (cue() && cue().z) || c.z;
+    const spot = () => (cue() && cue().z) || (fig.dataset.z ? fig.dataset.z.split(',').map(Number) : c.z);
     let zoomed = !!spot();
     const zoom = el('div', { class: 'zoom' }), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 1280 720'); svg.setAttribute('aria-hidden', 'true');
