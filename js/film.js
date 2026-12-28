@@ -133,8 +133,9 @@
     const note = el('div', { class: 'note', role: 'status', hidden: '' });
     screen.append(cover, note);
     const scrub = el('input', { class: 'scrub', type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Move through the clip' });
-    const clock = el('div', { class: 'clock' }), tools = el('div', { class: 'tools' });
-    const button = (text, fn, name) => { const b = el('button', { class: 'btn', type: 'button' }, text); if (name) b.setAttribute('aria-label', name); b.addEventListener('click', fn); tools.append(b); return b; };
+    const clock = el('div', { class: 'clock' }), tools = el('div', { class: 'tools' }), row = el('div', { class: 'row' }), extras = el('div', { class: 'row extras', hidden: '' });
+    let into = row; // the first row holds the frame steps, Slow, one jump and More; the rest waits behind More
+    const button = (text, fn, name) => { const b = el('button', { class: 'btn', type: 'button' }, text); if (name) b.setAttribute('aria-label', name); b.addEventListener('click', fn); into.append(b); return b; };
     const toggle = (text, get, set) => { const b = button(text, () => { set(!get()); b.setAttribute('aria-pressed', get()); draw(); }); b.setAttribute('aria-pressed', get()); };
 
     const zero = ['serve', 'hit', 'First contact'].find((k) => c.t[k] !== undefined);
@@ -145,7 +146,8 @@
       const T = first && time() !== undefined ? time() : v.currentTime + 0.004;
       svg.innerHTML = marks(id, stop, T, 1280 / ((screen.clientWidth || 358) * k), on, at !== undefined && Math.abs(T - at) < 0.05 ? extra : [], false);
       const from = zero ? T - c.t[zero] : 0;
-      clock.textContent = `Frame ${Math.floor(T * c.fps)}` + (zero ? (Math.abs(from) < 0.02 ? `, at the ${zero === 'First contact' ? 'dig' : zero}` : `, ${Math.abs(from).toFixed(2)} s ${from < 0 ? "before" : "after"} the ${zero === 'First contact' ? 'dig' : zero}`) : '');
+      const what = zero === 'First contact' ? 'dig' : zero;
+      clock.textContent = !zero ? '' : Math.abs(from) < 0.02 ? `At the ${what}` : `${Math.abs(from).toFixed(2)} s ${from < 0 ? "before" : "after"} the ${what}`;
       cover.setAttribute('aria-label', (v.paused ? 'Play clip: ' : 'Pause clip: ') + (v.getAttribute('aria-label') || ''));
       if (v.duration && document.activeElement !== scrub) scrub.value = T / v.duration * 1000;
       if (fig.onmoment && !first) fig.onmoment(T);
@@ -161,15 +163,17 @@
 
     button('\u25C0\uFE0E', () => step(-1), 'Back one frame'); button('\u25B6\uFE0E', () => step(1), 'Forward one frame');
     toggle('Slow', () => slow, (q) => { slow = q; speed(); });
+    const jumps = c.go && fig.dataset.go ? c.go.map((g) => [g[0], g[1]]) : time() !== undefined && !fig.dataset.lead ? [[fig.dataset.stopName || 'Key moment', null]] : [];
+    const main = jumps.find((j) => j[1] === null || Math.abs(j[1] - time()) < 0.02) || jumps[0], jump = (j) => button(j[0], () => seek(j[1] === null ? time() : j[1]));
+    if (main) jump(main).classList.add('jumpbtn');
+    into = extras;
+    jumps.filter((j) => j !== main).forEach(jump);
     if (zoomed) toggle('Zoom', () => zoomed, (q) => { zoomed = q; });
-    // Pro step pairs sit side by side and only one has a wireframe, so the stop button comes first to land in the same place on both.
-    const toStop = () => button(fig.dataset.stopName || "Key moment", () => seek(time())), pair = fig.closest(".stepdraw");
-    if (pair) toStop();
     if (tr && tr.f.length) toggle('Wireframe', () => on.wire, (q) => { on.wire = q; });
     if (tr && tr.ball && tr.ball.length) toggle('Ball path', () => on.ball, (q) => { on.ball = q; });
     if (tr && tr.steps && tr.steps.length) toggle('Steps', () => on.steps, (q) => { on.steps = q; });
-    if (c.go && fig.dataset.go) c.go.forEach((g) => button(g[0], () => seek(g[1])));
-    else if (time() !== undefined && !fig.dataset.lead && !pair) toStop();
+    into = row; tools.append(row);
+    if (extras.children.length) { const more = button('More', () => { extras.hidden = !extras.hidden; more.setAttribute('aria-expanded', !extras.hidden); }, 'More buttons'); more.classList.add('morebtn'); more.setAttribute('aria-expanded', 'false'); tools.append(extras); }
     screen.after(scrub, clock, tools);
     const rows = fig.dataset.lead || fig.dataset.plain ? [] : reads(id, stop, null, elbowOnly || holds).filter((r) => fig.dataset.reads === undefined || (fig.dataset.reads && new RegExp("^(" + fig.dataset.reads + ")").test(r[0]))); if (rows.length) tools.after(readout(rows));
 
@@ -205,7 +209,7 @@
   /* ---------- the key buttons beside the main clip ---------- */
   document.querySelectorAll('.breakdown').forEach((b) => {
     const fig = b.querySelector('.film'), keys = Array.from(b.querySelectorAll('.keybtn'));
-    const mark = (k) => keys.forEach((q) => { q.setAttribute('aria-pressed', q === k); q.nextElementSibling.hidden = q !== k; });
+    const mark = (k) => keys.forEach((q) => { q.setAttribute('aria-pressed', q === k); });
     let hold = 0;
     keys.forEach((k) => k.addEventListener('click', () => { mark(k); hold = Date.now() + 700; fig.goto(+k.dataset.at, k.dataset.stop, (k.dataset.marks || '').split(' ')); }));
     // While it plays, the key for that moment opens by itself.
@@ -216,7 +220,7 @@
   // Long sections start closed on a phone and open on a big screen. A link into a closed section opens it.
   if (matchMedia('(min-width: 1000px)').matches) document.querySelectorAll('details[data-wide]').forEach((d) => { d.open = true; });
   const reveal = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (!t) return; for (let p = t; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true; t.scrollIntoView(); };
-  addEventListener('hashchange', reveal); const aim = location.hash && document.getElementById(location.hash.slice(1)); if (aim && aim.closest('details')) { reveal(); addEventListener('load', reveal); }
+  addEventListener('hashchange', reveal); document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) reveal(); }); const aim = location.hash && document.getElementById(location.hash.slice(1)); if (aim && aim.closest('details')) { reveal(); addEventListener('load', reveal); }
 
   /* ---------- a player's own swings: pick one. The first is already in the page. ---------- */
   const box = document.getElementById("swings"), mine = box && window.SWINGS && window.SWINGS[box.dataset.player];

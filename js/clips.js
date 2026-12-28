@@ -1,5 +1,6 @@
 /* Clip facts. k: skill. fps: frames a second. t: key moments. ring: her feet then. z: where to zoom [x, y, times]. r: timed facts. */
 window.CLIPS = {
+"a1late": {"cues":{},"fps":30,"go":[["Ball in her hands",1.467],["Last foot down",1.733]],"t":{"first":1.467,"hit":2.167,"plant":1.733},"z":[780,310,2]},
 "bfree": {"cues":{},"fps":30,"t":{"hit":3.63,"pass":1.54},"z":[600,380,1.35]},
 "bset": {"cues":{},"fps":30,"t":{"hit":3.64,"set":1.91},"z":[580,330,1.1]},
 "cl2": {"cues":{},"e":161,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","159°"],["Waist bend","16°"]],"t":{"hit":1.6},"z":[533,193,2.2]},
@@ -61,6 +62,9 @@ window.CLIPS = {
 "hx7": {"cues":{},"e":141,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","168°"],["Waist bend","1°"]],"t":{"hit":1.3},"z":[477,185,2.2]},
 "hx8": {"cues":{},"e":150,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","159°"],["Waist bend","9°"]],"t":{"hit":1.833},"z":[331,221,2.2]},
 "hx9": {"cues":{},"e":125,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","168°"],["Waist bend","11°"]],"t":{"hit":1.6},"z":[391,285,2.2]},
+"lset": {"cues":{},"fps":30,"t":{"hit":3.254,"set":2},"z":[480,260,1.5]},
+"nblk": {"cues":{},"fps":30,"t":{"block":2.083},"z":[480,330,1.8]},
+"nsave": {"cues":{},"fps":30,"t":{"save":2.54},"z":[380,300,1.7]},
 "p005": {"cues":{},"fps":30,"k":"sr","ring":{"pass":[624,443],"serve":[688,492]},"t":{"pass":2.667,"serve":1.5},"z":[655,393,2.1]},
 "p007": {"cues":{},"fps":30,"k":"sr","ring":{"pass":[335,495],"serve":[402,487]},"t":{"pass":1.533,"serve":0.6},"z":[368,412,2.1]},
 "p017": {"cues":{},"fps":30,"k":"sr","ring":{"pass":[341,518],"serve":[359,510]},"t":{"pass":1.6,"serve":0.6},"z":[349,433,2.1]},
@@ -94,10 +98,8 @@ window.CLIPS = {
 "rsr11": {"cues":{},"fps":30,"k":"sr","t":{"pass":2.433,"serve":1.533},"z":[736,470,1.9]},
 "rsr2": {"cues":{},"fps":30,"k":"sr","t":{"pass":2.5,"serve":1.467},"z":[430,490,1.9]},
 "seam1": {"cues":{},"fps":30,"go":[["Both turn away",3.2],["The ball lands",3.4]],"k":"sr","t":{"lands":3.4,"serve":2,"turn":3.2},"z":[450,400,1.7]},
-"seam2": {"cues":{},"fps":30,"k":"sr","t":{"pass":3.167,"serve":2},"z":[470,470,1.7]},
 "seam3": {"cues":{},"fps":30,"go":[["The serve",2],["The pass",3.167]],"k":"sr","t":{"pass":3.167,"serve":2},"z":[450,505,1.7]},
 "st1_1": {"cues":{},"fps":30,"t":{"hit":3,"set":1.733},"z":[560,239,1.47]},
-"st1_3": {"cues":{},"fps":30,"t":{"hit":2.534,"set":1.734},"z":[664,316,1.8]},
 "st1_4": {"cues":{},"fps":30,"t":{"hit":2.5,"set":1.7},"z":[606,311,1.9]},
 "st1_5": {"cues":{},"fps":30,"t":{"hit":2.133,"plant":1.133,"set":1.467},"z":[582,315,1.9]},
 "st1_6": {"cues":{},"fps":30,"t":{"hit":2.267,"plant":1.1,"set":1.567},"z":[686,313,1.79]},
@@ -114,9 +116,9 @@ window.CLIPS = {
 "st9_6": {"cues":{},"fps":30,"t":{"hit":3.1,"plant":1.467,"set":1.734},"z":[490,323,1.66]},
 "st9_7": {"cues":{},"fps":30,"go":[["The set",2.497],["Madison saves it",4.07]],"t":{"hit":4.07,"set":2.497},"z":[640,360,1]},
 "st9_8": {"cues":{},"fps":30,"go":[["The set",2.5],["Zara swings",3.94]],"t":{"hit":3.94,"set":2.5},"z":[570,370,1.25]},
+"tight1": {"cues":{},"fps":30,"t":{"hit":2.858,"set":2.033},"z":[700,330,1.8]},
 "tr1": {"cues":{},"fps":30,"go":[["First contact",1.3],["Set and balanced",2.2],["Set release",2.867],["Hit",3.567]],"k":"tr","r":[["Balanced","0.67 s before the set"]],"t":{"First contact":1.3,"Hit":3.567,"Set and balanced":2.2,"Set release":2.867},"z":[597,305,1.7]},
 "tr2": {"cues":{},"fps":30,"go":[["First contact",1],["Set and balanced",2.5],["Set release",2.867],["Hit",4]],"k":"tr","r":[["Balanced","0.37 s before the set"]],"t":{"First contact":1,"Hit":4,"Set and balanced":2.5,"Set release":2.867},"z":[288,326,1.7]},
-"tr5": {"cues":{},"fps":30,"go":[["First contact",2.8],["Set and balanced",3],["Set release",4.4],["Hit",5.033]],"k":"tr","r":[["Balanced","1.40 s before the set"]],"t":{"First contact":2.8,"Hit":5.033,"Set and balanced":3,"Set release":4.4},"z":[621,381,1.7]},
 "vhx1": {"cues":{},"e":155,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","172°"],["Waist bend","21°"]],"t":{"hit":1.3},"z":[529,315,2.2]},
 "vhx10": {"cues":{},"e":135,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","171°"],["Waist bend","1°"]],"t":{"hit":1.833},"z":[357,325,2.2]},
 "vhx2": {"cues":{},"e":154,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","168°"],["Waist bend","20°"]],"t":{"hit":2.067},"z":[354,318,2.2]},
@@ -126,6 +128,5 @@ window.CLIPS = {
 "vhx6": {"cues":{},"e":171,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","163°"],["Waist bend","20°"]],"t":{"hit":1.233},"z":[851,319,2.2]},
 "vhx7": {"cues":{},"e":152,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","168°"],["Waist bend","4°"]],"t":{"hit":1.833},"z":[319,321,2.2]},
 "vhx8": {"cues":{},"e":158,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","157°"],["Waist bend","6°"]],"t":{"hit":1.733},"z":[357,323,2.2]},
-"vhx9": {"cues":{},"e":140,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","169°"],["Waist bend","16°"]],"t":{"hit":1.867},"z":[356,326,2.2]},
-"vtr1": {"cues":{},"fps":30,"go":[["First contact",1],["Set and balanced",2.6],["Set release",3.033],["Hit",4.5]],"k":"tr","r":[["Balanced","0.43 s before the set"]],"t":{"First contact":1,"Hit":4.5,"Set and balanced":2.6,"Set release":3.033},"z":[265,441,1.7]}
+"vhx9": {"cues":{},"e":140,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","169°"],["Waist bend","16°"]],"t":{"hit":1.867},"z":[356,326,2.2]}
 };
