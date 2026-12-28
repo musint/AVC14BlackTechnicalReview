@@ -1,6 +1,9 @@
 /* Clip facts. k: skill. fps: frames a second. t: key moments. ring: her feet then. z: where to zoom [x, y, times]. r: timed facts. */
 window.CLIPS = {
 "a1late": {"cues":{},"fps":30,"go":[["Ball in her hands",1.467],["Last foot down",1.733]],"t":{"first":1.467,"hit":2.167,"plant":1.733},"z":[780,310,2]},
+"apfix1": {"cues":{},"fps":30,"go":[["Last foot down",1.133],["The hit",1.6]],"ring":{"plant":[319,433]},"t":{"hit":1.6,"plant":1.133},"z":[430,300,1.5]},
+"apfix2": {"cues":{},"fps":30,"go":[["Last foot down",1.767],["The hit",2.4]],"ring":{"plant":[222,453]},"t":{"hit":2.4,"plant":1.767},"z":[427,300,1.5]},
+"apgood": {"cues":{},"fps":30,"go":[["Last foot down",2.067],["The hit",2.6]],"ring":{"plant":[964,467]},"t":{"hit":2.6,"plant":2.067},"z":[853,300,1.5]},
 "bfree": {"cues":{},"fps":30,"t":{"hit":3.63,"pass":1.54},"z":[600,380,1.35]},
 "bset": {"cues":{},"fps":30,"t":{"hit":3.64,"set":1.91},"z":[580,330,1.1]},
 "cl2": {"cues":{},"e":161,"fps":30,"k":"hit","r":[["Hand, shoulder, hip line","159°"],["Waist bend","16°"]],"t":{"hit":1.6},"z":[533,193,2.2]},
